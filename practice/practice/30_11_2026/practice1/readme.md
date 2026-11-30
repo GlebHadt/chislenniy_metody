@@ -1,3 +1,3 @@
 # Фотографии
 
-![Photo 4(photo4.png)
+![Photo 4](photo4.png)
