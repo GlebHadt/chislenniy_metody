@@ -15,5 +15,5 @@
 ![12](screenshots/task12.png)
 ![13](screenshots/task13.png)
 ![14](screenshots/task14.png)
-![graph](screenshots/task_graph.png)
+![graph](screenshots/graph.png)
 ![15](screenshots/task15.png)
