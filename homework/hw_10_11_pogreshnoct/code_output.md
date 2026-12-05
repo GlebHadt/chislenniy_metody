@@ -14,3 +14,6 @@
 ![11](screenshots/11.png)
 ![12](screenshots/12.png)
 ![13](screenshots/13.png)
+![14](screenshots/14.png)
+![graph](screenshots/graph.png)
+![15](screenshots/15.png)
