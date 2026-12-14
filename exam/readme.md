@@ -1,3 +1,6 @@
+### Условие:
+![exapmle](screenshots/example.png)
+### Код:
 ![1](screenshots/1code.png)
 ![2](screenshots/2output.png)
 ### Вывод по работе:
