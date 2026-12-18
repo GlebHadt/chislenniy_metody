@@ -292,3 +292,9 @@ print("\nГрафик сохранён в файл task3_temperature.png")
 ```
 
 ![3](3.png)
+
+### Графики
+
+![4](task1_exp.png)
+![5](task2_abs.png)
+![6](task3_temperature.png)
