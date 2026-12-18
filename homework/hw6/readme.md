@@ -1,5 +1,7 @@
 # Интерполяция по табличным данным
 
+### Задание 1
+
 ```python
 import numpy as np
 import matplotlib.pyplot as plt
@@ -85,6 +87,53 @@ plt.tight_layout()
 plt.savefig("task1_exp.png", dpi=160)
 plt.close()
 
+print("\nГрафик сохранён в файл task1_exp.png")
+```
+
+![1](1.png)
+
+### Задание 2
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+
+def linear_interp(x_nodes, y_nodes, x):
+    """Кусочно-линейная интерполяция по двум соседним узлам."""
+    x_nodes = np.asarray(x_nodes, dtype=float)
+    y_nodes = np.asarray(y_nodes, dtype=float)
+    if x < x_nodes[0] or x > x_nodes[-1]:
+        raise ValueError("Точка находится вне диапазона узлов")
+    i = np.searchsorted(x_nodes, x, side="right") - 1
+    if i == len(x_nodes) - 1:
+        return float(y_nodes[-1])
+    t = (x - x_nodes[i]) / (x_nodes[i + 1] - x_nodes[i])
+    return float(y_nodes[i] + t * (y_nodes[i + 1] - y_nodes[i]))
+
+
+def lagrange(x_nodes, y_nodes, x):
+    """Интерполяционный полином Лагранжа (формула из лекции)."""
+    x_nodes = np.asarray(x_nodes, dtype=float)
+    y_nodes = np.asarray(y_nodes, dtype=float)
+    result = 0.0
+    for i in range(len(x_nodes)):
+        L_i = 1.0
+        for j in range(len(x_nodes)):
+            if i != j:
+                L_i *= (x - x_nodes[j]) / (x_nodes[i] - x_nodes[j])
+        result += y_nodes[i] * L_i
+    return float(result)
+
+
+def print_table(headers, rows):
+    widths = [max(len(str(headers[j])), *(len(str(row[j])) for row in rows))
+              for j in range(len(headers))]
+    print(" | ".join(str(v).rjust(widths[j]) for j, v in enumerate(headers)))
+    print("---".join("-" * w for w in widths))
+    for row in rows:
+        print(" | ".join(str(v).rjust(widths[j]) for j, v in enumerate(row)))
+
 
 # -------------------- Задача 2 --------------------
 print("\nЗАДАЧА 2. Функция с изломом f(x)=|x|")
@@ -131,6 +180,53 @@ plt.legend()
 plt.tight_layout()
 plt.savefig("task2_abs.png", dpi=160)
 plt.close()
+
+print("\nГрафик сохранён в файл task2_abs.png")
+```
+
+![2](2.png)
+
+### Задание 3
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+
+def linear_interp(x_nodes, y_nodes, x):
+    """Кусочно-линейная интерполяция по двум соседним узлам."""
+    x_nodes = np.asarray(x_nodes, dtype=float)
+    y_nodes = np.asarray(y_nodes, dtype=float)
+    if x < x_nodes[0] or x > x_nodes[-1]:
+        raise ValueError("Точка находится вне диапазона узлов")
+    i = np.searchsorted(x_nodes, x, side="right") - 1
+    if i == len(x_nodes) - 1:
+        return float(y_nodes[-1])
+    t = (x - x_nodes[i]) / (x_nodes[i + 1] - x_nodes[i])
+    return float(y_nodes[i] + t * (y_nodes[i + 1] - y_nodes[i]))
+
+
+def lagrange(x_nodes, y_nodes, x):
+    """Интерполяционный полином Лагранжа (формула из лекции)."""
+    x_nodes = np.asarray(x_nodes, dtype=float)
+    y_nodes = np.asarray(y_nodes, dtype=float)
+    result = 0.0
+    for i in range(len(x_nodes)):
+        L_i = 1.0
+        for j in range(len(x_nodes)):
+            if i != j:
+                L_i *= (x - x_nodes[j]) / (x_nodes[i] - x_nodes[j])
+        result += y_nodes[i] * L_i
+    return float(result)
+
+
+def print_table(headers, rows):
+    widths = [max(len(str(headers[j])), *(len(str(row[j])) for row in rows))
+              for j in range(len(headers))]
+    print(" | ".join(str(v).rjust(widths[j]) for j, v in enumerate(headers)))
+    print("---".join("-" * w for w in widths))
+    for row in rows:
+        print(" | ".join(str(v).rjust(widths[j]) for j, v in enumerate(row)))
 
 
 # -------------------- Задача 3 --------------------
@@ -192,7 +288,7 @@ plt.tight_layout()
 plt.savefig("task3_temperature.png", dpi=160)
 plt.close()
 
-print("\nГрафики сохранены в файлы task1_exp.png, task2_abs.png, task3_temperature.png")
+print("\nГрафик сохранён в файл task3_temperature.png")
 ```
 
-![1](1.png)
+![3](3.png)
